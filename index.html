@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Registration – ESUT Faculty of Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-deep:  #0d3b27;
+      --green-mid:   #155c3c;
+      --green-light: #1e7a50;
+      --gold:        #c9a227;
+      --gold-light:  #e8c355;
+      --cream:       #fdf8ef;
+      --white:       #ffffff;
+      --grey-light:  #f4f4f2;
+      --grey-mid:    #d8d5cc;
+      --grey-text:   #6b6860;
+      --ink:         #1a1a18;
+      --shadow-sm:   0 2px 8px rgba(13,59,39,.10);
+      --shadow-md:   0 6px 24px rgba(13,59,39,.14);
+      --shadow-lg:   0 16px 48px rgba(13,59,39,.18);
+      --radius:      10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(21,92,60,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(201,162,39,.06) 0%, transparent 60%);
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 900px; margin: 0 auto;
+      padding: 36px 24px 28px;
+      display: flex; align-items: center; gap: 28px;
+    }
+    .crest {
+      width: 88px; height: 88px;
+      background: var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: var(--green-deep); font-weight: 700;
+      box-shadow: 0 0 0 4px rgba(201,162,39,.35), var(--shadow-md);
+    }
+    .header-text { flex: 1; }
+    .uni-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(15px,2.4vw,22px); font-weight: 700; line-height: 1.25;
+    }
+    .uni-sub {
+      font-size: 13px; font-weight: 300; color: var(--gold-light);
+      margin-top: 4px; letter-spacing: 1.4px; text-transform: uppercase;
+    }
+    .form-badge {
+      background: var(--gold); color: var(--green-deep);
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; padding: 5px 14px;
+      border-radius: 20px; margin-top: 12px; display: inline-block;
+    }
+    .gold-strip { height: 4px; background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-light)); }
+
+    /* ── LAYOUT ── */
+    .page-wrap { max-width: 900px; margin: 32px auto 60px; padding: 0 16px; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow-md); overflow: hidden;
+      animation: fadeUp .5s ease both; margin-bottom: 24px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card-header {
+      background: var(--green-deep); color: var(--white);
+      padding: 18px 28px; display: flex; align-items: center; gap: 12px;
+    }
+    .card-header-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; }
+    .card-header-sub { font-size: 12px; font-weight: 300; color: var(--gold-light); margin-top: 2px; letter-spacing: .8px; }
+    .card-body { padding: 28px 28px 32px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700;
+      color: var(--green-mid); text-transform: uppercase; letter-spacing: 1.4px;
+      margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--gold);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title span { width:6px; height:6px; background:var(--gold); border-radius:50%; display:inline-block; }
+
+    /* ── FORM GRID ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-bottom: 32px; }
+    .form-grid .span-2 { grid-column: span 2; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 11.5px; font-weight: 700; color: var(--green-mid); letter-spacing: .7px; text-transform: uppercase; }
+    .form-group input, .form-group select {
+      border: 1.5px solid var(--grey-mid); border-radius: 6px; padding: 10px 13px;
+      font-family: 'Source Sans 3', sans-serif; font-size: 14px; color: var(--ink);
+      background: var(--grey-light); transition: border-color .2s, box-shadow .2s, background .2s;
+      outline: none; appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--green-light); background: var(--white);
+      box-shadow: 0 0 0 3px rgba(30,122,80,.12);
+    }
+    .form-group input[aria-invalid="true"], .form-group select[aria-invalid="true"] {
+      border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,.12);
+    }
+    .form-group input::placeholder { color: #b0aea9; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1.5px solid var(--grey-mid); margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead tr { background: var(--green-deep); color: var(--white); }
+    thead th {
+      padding: 12px 10px; text-align: center; font-weight: 700;
+      font-size: 12px; letter-spacing: .6px; text-transform: uppercase;
+      white-space: nowrap; border-right: 1px solid rgba(255,255,255,.12);
+    }
+    tbody tr { transition: background .15s; }
+    tbody tr:nth-child(even) { background: #f9f8f5; }
+    tbody tr:hover { background: #edf7f2; }
+    tbody td {
+      padding: 0; border-bottom: 1px solid var(--grey-mid);
+      border-right: 1px solid #ece9e3; text-align: center;
+    }
+    tbody td:last-child { border-right: none; }
+    tbody td input, tbody td select {
+      width: 100%; height: 36px; border: none; background: transparent;
+      text-align: center; font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px; color: var(--ink); padding: 0 6px; outline: none; transition: background .15s;
+    }
+    tbody td input:focus, tbody td select:focus { background: #d4f0e2; border-radius: 4px; }
+    tbody td:first-child { color: var(--grey-text); font-weight: 600; font-size: 12px; padding: 8px 10px; }
+
+    /* ── TOTALS ── */
+    .totals-row { display: flex; gap: 20px; margin-bottom: 32px; }
+    .total-box {
+      flex: 1; background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      color: var(--white); border-radius: 8px; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .total-box-label { font-size: 12px; font-weight: 600; letter-spacing: .5px; opacity: .85; }
+    .total-box-value { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--gold-light); }
+
+    /* ── SIGNATURES ── */
+    .sig-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 8px; }
+    .sig-box {
+      border: 1.5px dashed var(--grey-mid); border-radius: 8px;
+      padding: 18px 14px 14px; text-align: center; background: var(--grey-light);
+      transition: border-color .2s, background .2s;
+    }
+    .sig-box:hover { border-color: var(--green-light); background: #edf7f2; }
+    .sig-box-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--green-mid); margin-bottom: 10px; }
+    .sig-area {
+      width: 100%; height: 70px; border: none;
+      border-bottom: 1.5px solid var(--grey-mid); background: transparent;
+      font-family: 'Source Sans 3', sans-serif; font-size: 13px; color: var(--ink);
+      text-align: center; outline: none; resize: none; padding-bottom: 6px;
+    }
+    .sig-hint { font-size: 10.5px; color: var(--grey-text); margin-top: 6px; }
+
+    /* ── FORMSPREE FEEDBACK ── */
+    [data-fs-success] {
+      display: none; background: #edf7f2; border: 1.5px solid var(--green-light);
+      border-left: 5px solid var(--green-light); border-radius: 8px;
+      padding: 18px 22px; margin-bottom: 18px; color: var(--green-deep);
+      font-weight: 600; font-size: 15px; text-align: center;
+    }
+    [data-fs-error]:not([data-fs-error=""]) {
+      display: block; background: #fdf0ee; border: 1.5px solid #c0392b;
+      border-left: 5px solid #c0392b; border-radius: 8px;
+      padding: 14px 18px; margin-bottom: 16px; color: #7b1c10;
+      font-size: 13.5px;
+    }
+    span[data-fs-error] { display: none; font-size: 11.5px; color: #c0392b; margin-top: 3px; }
+
+    /* ── BUTTONS ── */
+    .btn-wrap { text-align: center; margin-top: 36px; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-light));
+      color: var(--white); border: none; border-radius: 8px;
+      padding: 14px 52px; font-family: 'Source Sans 3', sans-serif;
+      font-size: 15px; font-weight: 700; letter-spacing: .8px;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(13,59,39,.30);
+      transition: transform .18s, box-shadow .18s, opacity .18s;
+    }
+    .btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,59,39,.38); }
+    .btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .btn-clear {
+      background: transparent; color: var(--green-mid);
+      border: 1.5px solid var(--green-mid); border-radius: 8px;
+      padding: 13px 32px; font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      margin-left: 14px; transition: background .18s, color .18s;
+    }
+    .btn-clear:hover { background: var(--green-mid); color: var(--white); }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center; font-size: 12px; color: var(--grey-text);
+      padding: 18px 16px 32px; letter-spacing: .3px;
+    }
+    .page-footer strong { color: var(--green-mid); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .span-2 { grid-column: span 1; }
+      .sig-grid { grid-template-columns: 1fr; }
+      .totals-row { flex-direction: column; }
+      .header-inner { flex-direction: column; text-align: center; gap: 16px; }
+      .card-body { padding: 18px 14px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="crest">ESUT</div>
+    <div class="header-text">
+      <div class="uni-name">Enugu State University of Science and Technology, Enugu</div>
+      <div class="uni-sub">Faculty of Education</div>
+      <div class="form-badge">📋 &nbsp;Course Registration Portal</div>
+    </div>
+  </div>
+</header>
+<div class="gold-strip"></div>
+
+<!-- ── PAGE ── -->
+<main class="page-wrap">
+
+  <!-- Formspree global feedback (outside the form so it's always visible) -->
+  <div data-fs-success>
+    ✅ &nbsp;Registration submitted successfully! A confirmation has been sent to the faculty office.
+  </div>
+  <div data-fs-error></div>
+
+  <!-- ══════════════════════════════════════════════════════
+       THE FORM — action points to Formspree endpoint
+       method="POST" is required by Formspree
+       ══════════════════════════════════════════════════════ -->
+  <form id="registration-form" action="https://formspree.io/f/mbdwqela" method="POST">
+
+    <!-- Hidden field: tells Formspree what subject line to use in your Gmail -->
+    <input type="hidden" name="_subject" value="New Course Registration Submission" />
+
+    <!-- ── STUDENT INFO CARD ── -->
+    <div class="card">
+      <div class="card-header">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <div>
+          <div class="card-header-title">Student's Course Registration Form</div>
+          <div class="card-header-sub">Complete all fields accurately before submission</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="section-title"><span></span>Personal Information</div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="level">Level</label>
+            <select id="level" name="level" data-fs-field required>
+              <option value="">— Select Level —</option>
+              <option>100 Level</option>
+              <option>200 Level</option>
+              <option>300 Level</option>
+              <option>400 Level</option>
+              <option>500 Level</option>
+              <option>Postgraduate</option>
+            </select>
+            <span data-fs-error="level"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="academic_year">Academic Year</label>
+            <select id="academic_year" name="academic_year" data-fs-field required>
+              <option value="">— Select Year —</option>
+              <option>2023 / 2024</option>
+              <option>2024 / 2025</option>
+              <option>2025 / 2026</option>
+              <option>2026 / 2027</option>
+            </select>
+            <span data-fs-error="academic_year"></span>
+          </div>
+
+          <div class="form-group span-2">
+            <label for="full_name">Full Name (Surname First)</label>
+            <input type="text" id="full_name" name="full_name"
+                   placeholder="e.g.  OKAFOR  Emmanuel  Chukwuemeka"
+                   data-fs-field required />
+            <span data-fs-error="full_name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="matric_number">Matriculation Number</label>
+            <input type="text" id="matric_number" name="matric_number"
+                   placeholder="e.g.  ESUT/EDU/2021/0001"
+                   data-fs-field required />
+            <span data-fs-error="matric_number"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Student Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="e.g.  student@example.com"
+                   data-fs-field required />
+            <span data-fs-error="email"></span>
+          </div>
+
+          <div class="form-group span-2">
+            <label for="course_of_study">Course of Study</label>
+            <input type="text" id="course_of_study" name="course_of_study"
+                   placeholder="e.g.  Educational Management"
+                   data-fs-field required />
+            <span data-fs-error="course_of_study"></span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COURSES CARD ── -->
+    <div class="card" style="animation-delay:.1s;">
+      <div class="card-header">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        <div>
+          <div class="card-header-title">Course Registration Table</div>
+          <div class="card-header-sub">Enter each course — totals update automatically</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table id="courseTable">
+            <thead>
+              <tr>
+                <th style="width:44px;">S/N</th>
+                <th style="width:130px;">Course Code</th>
+                <th>Course Title</th>
+                <th style="width:100px;">Credit Unit</th>
+                <th style="width:110px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="totals-row">
+          <div class="total-box">
+            <div class="total-box-label">Total Courses Registered</div>
+            <div class="total-box-value" id="totalCourses">0</div>
+          </div>
+          <div class="total-box">
+            <div class="total-box-label">Total Credit Units</div>
+            <div class="total-box-value" id="totalUnits">0</div>
+          </div>
+        </div>
+
+        <!-- Hidden fields carry the computed totals into the submission -->
+        <input type="hidden" name="total_courses" id="hiddenTotalCourses" value="0" />
+        <input type="hidden" name="total_credit_units" id="hiddenTotalUnits" value="0" />
+      </div>
+    </div>
+
+    <!-- ── SIGNATURES CARD ── -->
+    <div class="card" style="animation-delay:.2s;">
+      <div class="card-header">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <div>
+          <div class="card-header-title">Authorisation & Signatures</div>
+          <div class="card-header-sub">All approvals must be completed before this form is valid</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="section-title"><span></span>Official Endorsement</div>
+        <div class="sig-grid">
+          <div class="sig-box">
+            <div class="sig-box-title">👤 Student</div>
+            <textarea class="sig-area" name="student_signature" placeholder="Type name as signature"></textarea>
+            <div class="sig-hint">Student Signature</div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-box-title">🏛 Department HOD</div>
+            <textarea class="sig-area" name="hod_signature" placeholder="For office use"></textarea>
+            <div class="sig-hint">HOD Stamp &amp; Signature</div>
+          </div>
+          <div class="sig-box">
+            <div class="sig-box-title">🎓 Dean</div>
+            <textarea class="sig-area" name="dean_signature" placeholder="For office use"></textarea>
+            <div class="sig-hint">Dean Stamp, Signature &amp; Date</div>
+          </div>
+        </div>
+
+        <div class="btn-wrap">
+          <!-- data-fs-submit-btn: Formspree disables this while submitting -->
+          <button type="submit" class="btn-submit" data-fs-submit-btn>
+            Submit Registration
+          </button>
+          <button type="button" class="btn-clear" onclick="clearForm()">Clear Form</button>
+        </div>
+      </div>
+    </div>
+
+  </form><!-- end #registration-form -->
+</main>
+
+<footer class="page-footer">
+  <strong>Enugu State University of Science and Technology</strong> &nbsp;·&nbsp;
+  Faculty of Education &nbsp;·&nbsp; Course Registration System &nbsp;·&nbsp;
+  For assistance contact the Faculty Officer
+</footer>
+
+<!-- ══════════════════════════════════════════════════════
+     FORMSPREE AJAX — CDN (no bundler needed)
+     Handles submission, disables button, shows success/error
+     ══════════════════════════════════════════════════════ -->
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#registration-form', formId: 'mbdwqela' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+<!-- ══════════════════════════════════════════════════════
+     TABLE BUILDER + TOTALS LOGIC
+     ══════════════════════════════════════════════════════ -->
+<script>
+  const ROWS = 15;
+  const tbody = document.getElementById('tableBody');
+
+  for (let i = 1; i <= ROWS; i++) {
+    // Each field name is indexed so Formspree labels them clearly in the email:
+    // e.g. "course_code_1", "course_title_1", "credit_unit_1", "status_1"
+    tbody.innerHTML += `
+      <tr>
+        <td>${i}</td>
+        <td><input type="text"   name="course_code_${i}"  placeholder="e.g. EDU 401" /></td>
+        <td><input type="text"   name="course_title_${i}" placeholder="Course title"
+                   style="text-align:left; padding:0 10px;" /></td>
+        <td><input type="number" name="credit_unit_${i}"  min="0" max="6" placeholder="0"
+                   oninput="updateTotals()" /></td>
+        <td>
+          <select name="status_${i}">
+            <option value="">—</option>
+            <option>Compulsory</option>
+            <option>Elective</option>
+            <option>Carry-Over</option>
+          </select>
+        </td>
+      </tr>`;
+  }
+
+  function updateTotals() {
+    const inputs = document.querySelectorAll('#tableBody td:nth-child(4) input');
+    let courses = 0, units = 0;
+    inputs.forEach(inp => {
+      const v = parseFloat(inp.value);
+      if (!isNaN(v) && v > 0) { courses++; units += v; }
+    });
+    document.getElementById('totalCourses').textContent        = courses;
+    document.getElementById('totalUnits').textContent          = units;
+    document.getElementById('hiddenTotalCourses').value        = courses;
+    document.getElementById('hiddenTotalUnits').value          = units;
+  }
+
+  document.querySelectorAll('#tableBody td:nth-child(4) input')
+    .forEach(inp => inp.addEventListener('input', updateTotals));
+
+  function clearForm() {
+    if (!confirm('Clear all entries? This cannot be undone.')) return;
+    document.querySelectorAll('#registration-form input:not([type=hidden]), #registration-form select, #registration-form textarea')
+      .forEach(el => { if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; });
+    updateTotals();
+  }
+</script>
+</body>
+</html>
